@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.partner-marquee-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.partner-marquee-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.partner-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: partner-marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.partner-marquee-track.partner-marquee-reverse {
+  animation-name: partner-marquee-right;
+  animation-duration: 54s;
+}
+
+.partner-marquee-viewport:hover .partner-marquee-track,
+.partner-marquee-viewport:focus-within .partner-marquee-track,
+.partner-marquee-viewport:active .partner-marquee-track,
+.partner-marquee-viewport[data-paused='true'] .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+.partner-logo-card {
+  box-shadow: 0 8px 26px rgb(24 54 44 / 5%);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.partner-logo-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: rgb(49 93 67 / 45%);
+  box-shadow: 0 12px 30px rgb(35 76 59 / 14%);
+}
+
+.partner-grid-card {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.partner-grid-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(49 93 67 / 55%);
+  box-shadow: 0 16px 36px rgb(24 54 44 / 9%);
+}
+
+.partner-stat-card {
+  animation: partner-stat-rise 650ms ease-out both;
+}
+
+@keyframes partner-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes partner-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes partner-stat-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .partner-marquee-track {
+    transform: none !important;
+  }
+
+}
