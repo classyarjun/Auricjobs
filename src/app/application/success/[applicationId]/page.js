@@ -90,15 +90,15 @@ export default function ApplicationSuccessPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f9f7]">
+    <div className="min-h-screen bg-[#f5faf7]">
       <Navbar />
       <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-        <section className="rounded-2xl border border-[#e1e8e2] bg-white p-8 text-center shadow-sm sm:p-12">
+        <section className="rounded-2xl border border-[#dce8df] bg-white p-8 text-center shadow-sm sm:p-12">
           {paymentStatus === 'paid' ? (
             <>
               <CheckCircle2 className="mx-auto h-14 w-14 text-[#3d7950]" />
-              <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-[#52715f]">Payment verified</p>
-              <h1 className="mt-2 text-3xl font-semibold text-[#18362c]">Application submitted</h1>
+              <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-[#16805c]">Payment verified</p>
+              <h1 className="mt-2 text-3xl font-semibold text-[#13251d]">Application submitted</h1>
               <p className="mt-4 leading-7 text-[#65756d]">
                 Your application payment has been verified. Download the receipt for your records.
               </p>
@@ -106,7 +106,7 @@ export default function ApplicationSuccessPage() {
                 type="button"
                 onClick={downloadReceipt}
                 disabled={downloading}
-                className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-[#234c3b] px-5 py-3 font-semibold text-white hover:bg-[#183d2e] disabled:opacity-60"
+                className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-[#0b7654] px-5 py-3 font-semibold text-white hover:bg-[#064e3b] disabled:opacity-60"
               >
                 {downloading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
                 {downloading ? 'Preparing receipt…' : 'Download payment receipt'}
@@ -116,12 +116,12 @@ export default function ApplicationSuccessPage() {
           ) : (
             <>
               {paymentStatus === 'verifying'
-                ? <LoaderCircle className="mx-auto h-14 w-14 animate-spin text-[#52715f]" />
+                ? <LoaderCircle className="mx-auto h-14 w-14 animate-spin text-[#16805c]" />
                 : <AlertCircle className="mx-auto h-14 w-14 text-[#a06b2c]" />}
-              <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-[#52715f]">
+              <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-[#16805c]">
                 {paymentStatus === 'verifying' ? 'Checking payment' : 'Payment not confirmed'}
               </p>
-              <h1 className="mt-2 text-3xl font-semibold text-[#18362c]">
+              <h1 className="mt-2 text-3xl font-semibold text-[#13251d]">
                 {paymentStatus === 'verifying' ? 'Please wait' : 'Your application is not submitted yet'}
               </h1>
               <p role="status" className="mt-4 leading-7 text-[#65756d]">
@@ -131,7 +131,7 @@ export default function ApplicationSuccessPage() {
                 <button
                   type="button"
                   onClick={verifyPayment}
-                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-[#234c3b] px-5 py-3 font-semibold text-white hover:bg-[#183d2e]"
+                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-[#0b7654] px-5 py-3 font-semibold text-white hover:bg-[#064e3b]"
                 >
                   Retry payment verification
                 </button>
@@ -139,7 +139,7 @@ export default function ApplicationSuccessPage() {
             </>
           )}
           <div className="mt-7">
-            <Link href="/" className="text-sm font-semibold text-[#315d43] underline">Return to job listings</Link>
+            <Link href="/" className="text-sm font-semibold text-[#0b8d61] underline">Return to job listings</Link>
           </div>
         </section>
       </main>

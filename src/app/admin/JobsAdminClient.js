@@ -11,6 +11,7 @@ import AdminHeader from '../../components/admin/AdminHeader';
 import JobManagementTab from '../../components/admin/JobManagementTab';
 import ApplicationsTab from '../../components/admin/ApplicationsTab';
 import PaymentSettingsTab from '../../components/admin/PaymentSettingsTab';
+import AnalyticsTab from '../../components/admin/AnalyticsTab';
 import { useAuth } from '../../lib/authContext';
 import apiClient from '../../lib/api';
 
@@ -42,6 +43,7 @@ export default function JobsAdminClient() {
   const [editingId, setEditingId] = useState('');
   const [notice, setNotice] = useState('');
   const [deletingJobId, setDeletingJobId] = useState('');
+  const [deletingApplicationId, setDeletingApplicationId] = useState('');
   const [togglingJobId, setTogglingJobId] = useState('');
   const [applicationFrom, setApplicationFrom] = useState('');
   const [applicationTo, setApplicationTo] = useState('');
@@ -73,6 +75,12 @@ export default function JobsAdminClient() {
   const applicationFeeQuery = useQuery({
     queryKey: ['adminApplicationFee'],
     queryFn: async () => (await apiClient.get('/admin/payments/fee')).data,
+    enabled: Boolean(user?.isAdmin),
+  });
+
+  const analyticsQuery = useQuery({
+    queryKey: ['adminAnalytics'],
+    queryFn: async () => (await apiClient.get('/admin/analytics')).data,
     enabled: Boolean(user?.isAdmin),
   });
 
@@ -132,6 +140,24 @@ export default function JobsAdminClient() {
       toast.error(message);
     },
     onSettled: () => setDeletingJobId(''),
+  });
+
+  const deleteApplicationMutation = useMutation({
+    mutationFn: (id) => {
+      setDeletingApplicationId(id);
+      return apiClient.delete(`/admin/applications/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['adminApplications'] });
+      setApplicationsNotice('Application deleted.');
+      toast.success('Application deleted.');
+    },
+    onError: (error) => {
+      const message = error.response?.data?.message || 'Could not delete this application.';
+      setApplicationsNotice(message);
+      toast.error(message);
+    },
+    onSettled: () => setDeletingApplicationId(''),
   });
 
   const togglePublishMutation = useMutation({
@@ -199,6 +225,7 @@ export default function JobsAdminClient() {
       applicationsQuery.refetch();
     }
     if (activeSection === 'payments') applicationFeeQuery.refetch();
+    if (activeSection === 'analytics') analyticsQuery.refetch();
   };
 
   if (loading) {
@@ -229,7 +256,7 @@ export default function JobsAdminClient() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/admin/login"
-                className="inline-flex min-h-11 items-center rounded-lg bg-[#234c3b] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#183d2e]"
+                className="inline-flex min-h-11 items-center rounded-lg bg-gradient-to-r from-[#16a36a] to-[#234c3b] px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-95"
               >
                 Admin sign in
               </Link>
@@ -257,6 +284,8 @@ export default function JobsAdminClient() {
     draftJobs: jobs.length - publishedJobs,
     totalApplications: applicationsPagination?.total ?? 0,
     applicationFee: applicationFeeQuery.data?.amount,
+    recentApplications: (analyticsQuery.data?.dailyApplications || [])
+      .reduce((total, day) => total + day.total, 0),
   };
 
   return (
@@ -273,11 +302,11 @@ export default function JobsAdminClient() {
         />
 
         <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div className="mx-auto max-w-6xl space-y-7">
+          <div className="mx-auto max-w-7xl space-y-7">
             <AdminHeader
               activeTab={activeSection}
               stats={stats}
-              isRefreshing={jobsQuery.isFetching || applicationsQuery.isFetching || applicationFeeQuery.isFetching}
+              isRefreshing={jobsQuery.isFetching || applicationsQuery.isFetching || applicationFeeQuery.isFetching || analyticsQuery.isFetching}
               onRefresh={refreshAll}
               onOpenSidebar={() => setMobileSidebarOpen(true)}
               hasDateRange={Boolean(applicationFrom && applicationTo)}
@@ -328,6 +357,7 @@ export default function JobsAdminClient() {
                 applicationsPage={applicationsPage}
                 applicationsNotice={applicationsNotice}
                 exportingApplications={exportingApplications}
+                deletingApplicationId={deletingApplicationId}
                 onFromChange={(value) => {
                   setApplicationFrom(value);
                   setApplicationsPage(1);
@@ -346,7 +376,10 @@ export default function JobsAdminClient() {
                 }}
                 onPageChange={(page) => setApplicationsPage(page)}
                 onExportCsv={exportApplications}
+                onDelete={(id) => deleteApplicationMutation.mutate(id)}
               />
+            ) : activeSection === 'analytics' ? (
+              <AnalyticsTab analyticsQuery={analyticsQuery} />
             ) : (
               <PaymentSettingsTab feeQuery={applicationFeeQuery} />
             )}

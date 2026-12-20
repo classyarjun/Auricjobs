@@ -20,7 +20,7 @@ export default function UserAvatar({ user, size = 'normal' }) {
     : 'h-8 w-8 text-xs sm:h-9 sm:w-9';
 
   return (
-    <span className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#edf4eb] font-bold text-[#234c3b] ${sizeClass}`}>
+    <span className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#e7f5ec] font-bold text-[#0b7654] ${sizeClass}`}>
       {photo && !imageFailed ? (
         <Image
           src={photo}

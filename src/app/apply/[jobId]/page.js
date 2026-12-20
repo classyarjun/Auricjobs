@@ -122,7 +122,7 @@ export default function ApplyPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#f7f9f7]">
+    <div className="min-h-screen bg-[#f5faf7]">
       <Script
         src="https://sdk.cashfree.com/js/v3/cashfree.js"
         onLoad={() => setCashfreeReady(true)}
@@ -130,35 +130,35 @@ export default function ApplyPage() {
       />
       <Navbar />
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#52645a] hover:text-[#18362c]">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#52645a] hover:text-[#13251d]">
           <ArrowLeft className="h-4 w-4" /> Back to jobs
         </Link>
 
-        <section className="mt-6 rounded-2xl border border-[#e1e8e2] bg-white p-6 shadow-sm sm:p-9">
+        <section className="mt-6 rounded-2xl border border-[#dce8df] bg-white p-6 shadow-sm sm:p-9">
           {loadingJob ? (
             <div className="flex items-center justify-center gap-3 py-12 text-[#65756d]">
               <LoaderCircle className="h-5 w-5 animate-spin" /> Loading job details…
             </div>
           ) : !job ? (
             <div className="py-10 text-center">
-              <h1 className="text-xl font-semibold text-[#18362c]">Job unavailable</h1>
+              <h1 className="text-xl font-semibold text-[#13251d]">Job unavailable</h1>
               <p className="mt-2 text-sm text-[#65756d]">{error}</p>
             </div>
           ) : (
             <>
-              <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#52715f]">
+              <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#16805c]">
                 <BriefcaseBusiness className="h-4 w-4" /> Application
               </p>
-              <h1 className="mt-2 text-2xl font-semibold text-[#18362c] sm:text-3xl">{job.title}</h1>
+              <h1 className="mt-2 text-2xl font-semibold text-[#13251d] sm:text-3xl">{job.title}</h1>
               <p className="mt-2 text-sm text-[#65756d]">{job.department} · {job.location} · {job.employmentType}</p>
               <div className="my-7 border-t border-[#edf1ed]" />
 
               {application ? (
                 <div className="rounded-xl border border-[#dce9d8] bg-[#f4f8f2] p-5">
                   <div className="flex gap-3">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#315d43]" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0b8d61]" />
                     <div>
-                      <h2 className="font-semibold text-[#18362c]">Application details saved</h2>
+                      <h2 className="font-semibold text-[#13251d]">Application details saved</h2>
                       <p className="mt-1 text-sm leading-6 text-[#65756d]">
                         Finish the INR {feeLabel} payment to submit your application. Your receipt will be available to download after verification.
                       </p>
@@ -168,7 +168,7 @@ export default function ApplyPage() {
                     type="button"
                     disabled={processing || !cashfreeReady || feeLoading || !applicationFee?.enabled}
                     onClick={() => startPayment(application)}
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#234c3b] px-5 py-3 font-semibold text-white hover:bg-[#183d2e] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0b7654] px-5 py-3 font-semibold text-white hover:bg-[#064e3b] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {processing ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
                     Pay INR {feeLabel} and submit
@@ -176,43 +176,43 @@ export default function ApplyPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <h2 className="text-lg font-semibold text-[#18362c]">Personal details</h2>
+                  <h2 className="text-lg font-semibold text-[#13251d]">Personal details</h2>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="block text-sm font-medium text-[#34483c]">
                       Full name (as on Aadhaar)
-                      <input name="applicantName" required minLength={2} maxLength={120} autoComplete="name" className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 outline-none focus:border-[#52715f]" />
+                      <input name="applicantName" required minLength={2} maxLength={120} autoComplete="name" className="mt-2 w-full rounded-lg border border-[#cbd9cf] px-3 py-2.5 outline-none focus:border-[#16805c]" />
                     </label>
                     <label className="block text-sm font-medium text-[#34483c]">
                       Mobile number
-                      <input name="phone" required type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 9876543210" className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 outline-none focus:border-[#52715f]" />
+                      <input name="phone" required type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 9876543210" className="mt-2 w-full rounded-lg border border-[#cbd9cf] px-3 py-2.5 outline-none focus:border-[#16805c]" />
                     </label>
                     <label className="block text-sm font-medium text-[#34483c]">
                       Date of birth
-                      <input name="dateOfBirth" required type="date" autoComplete="bday" className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 outline-none focus:border-[#52715f]" />
+                      <input name="dateOfBirth" required type="date" autoComplete="bday" className="mt-2 w-full rounded-lg border border-[#cbd9cf] px-3 py-2.5 outline-none focus:border-[#16805c]" />
                     </label>
                     <label className="block text-sm font-medium text-[#34483c]">
                       Email address
-                      <input name="email" required type="email" maxLength={254} autoComplete="email" className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 outline-none focus:border-[#52715f]" />
+                      <input name="email" required type="email" maxLength={254} autoComplete="email" className="mt-2 w-full rounded-lg border border-[#cbd9cf] px-3 py-2.5 outline-none focus:border-[#16805c]" />
                     </label>
                   </div>
 
-                  <h2 className="pt-2 text-lg font-semibold text-[#18362c]">Identity and work details</h2>
+                  <h2 className="pt-2 text-lg font-semibold text-[#13251d]">Identity and work details</h2>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="block text-sm font-medium text-[#34483c]">
                       Aadhaar number
-                      <input name="aadhaarNumber" required inputMode="numeric" autoComplete="off" maxLength={14} placeholder="12-digit Aadhaar number" className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 outline-none focus:border-[#52715f]" />
+                      <input name="aadhaarNumber" required inputMode="numeric" autoComplete="off" maxLength={14} placeholder="12-digit Aadhaar number" className="mt-2 w-full rounded-lg border border-[#cbd9cf] px-3 py-2.5 outline-none focus:border-[#16805c]" />
                     </label>
                     <label className="block text-sm font-medium text-[#34483c]">
                       PAN number
-                      <input name="panNumber" required autoComplete="off" maxLength={10} placeholder="ABCDE1234F" className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 uppercase outline-none focus:border-[#52715f]" />
+                      <input name="panNumber" required autoComplete="off" maxLength={10} placeholder="ABCDE1234F" className="mt-2 w-full rounded-lg border border-[#cbd9cf] px-3 py-2.5 uppercase outline-none focus:border-[#16805c]" />
                     </label>
                     <label className="block text-sm font-medium text-[#34483c]">
                       UAN number <span className="font-normal text-[#718078]">(optional)</span>
-                      <input name="uanNumber" inputMode="numeric" autoComplete="off" maxLength={14} placeholder="12-digit UAN, if available" className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 outline-none focus:border-[#52715f]" />
+                      <input name="uanNumber" inputMode="numeric" autoComplete="off" maxLength={14} placeholder="12-digit UAN, if available" className="mt-2 w-full rounded-lg border border-[#cbd9cf] px-3 py-2.5 outline-none focus:border-[#16805c]" />
                     </label>
                     <label className="block text-sm font-medium text-[#34483c]">
                       Qualification / designation
-                      <select name="qualification" required defaultValue="" className="mt-2 w-full rounded-lg border border-[#d6dfd8] bg-white px-3 py-2.5 outline-none focus:border-[#52715f]">
+                      <select name="qualification" required defaultValue="" className="mt-2 w-full rounded-lg border border-[#cbd9cf] bg-white px-3 py-2.5 outline-none focus:border-[#16805c]">
                         <option value="" disabled>Select an option</option>
                         <option value="HSC">HSC</option>
                         <option value="SSC">SSC</option>
@@ -225,34 +225,18 @@ export default function ApplyPage() {
 
                   <label className="block text-sm font-medium text-[#34483c]">
                     Address
-                    <textarea name="address" required minLength={5} maxLength={500} autoComplete="street-address" rows={3} className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 outline-none focus:border-[#52715f]" />
+                    <textarea name="address" required minLength={5} maxLength={500} autoComplete="street-address" rows={3} className="mt-2 w-full rounded-lg border border-[#cbd9cf] px-3 py-2.5 outline-none focus:border-[#16805c]" />
                   </label>
 
-                  <h2 className="pt-2 text-lg font-semibold text-[#18362c]">Bank details</h2>
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <label className="block text-sm font-medium text-[#34483c]">
-                      Bank name
-                      <input name="bankName" required minLength={2} maxLength={100} autoComplete="off" className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 outline-none focus:border-[#52715f]" />
-                    </label>
-                    <label className="block text-sm font-medium text-[#34483c]">
-                      Account number
-                      <input name="bankAccountNumber" required inputMode="numeric" autoComplete="off" maxLength={18} className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 outline-none focus:border-[#52715f]" />
-                    </label>
-                    <label className="block text-sm font-medium text-[#34483c] sm:col-span-2">
-                      IFSC code
-                      <input name="ifscCode" required autoComplete="off" maxLength={11} placeholder="11-character IFSC code" className="mt-2 w-full rounded-lg border border-[#d6dfd8] px-3 py-2.5 uppercase outline-none focus:border-[#52715f]" />
-                    </label>
-                  </div>
-
                   <label className="flex gap-3 text-sm leading-6 text-[#58675f]">
-                    <input name="applicationDataConsent" type="checkbox" value="true" required className="mt-1 h-4 w-4 accent-[#234c3b]" />
-                    <span>I consent to secure processing of my application details, including Aadhaar, PAN/UAN, date of birth, address, and bank details, for recruitment and application administration. See our <Link href="/privacy-policy" className="font-semibold text-[#315d43] underline">Privacy Policy</Link>.</span>
+                    <input name="applicationDataConsent" type="checkbox" value="true" required className="mt-1 h-4 w-4 accent-[#0b7654]" />
+                    <span>I consent to secure processing of my application details, including Aadhaar, PAN/UAN, date of birth, and address, for recruitment and application administration. See our <Link href="/privacy-policy" className="font-semibold text-[#0b8d61] underline">Privacy Policy</Link>.</span>
                   </label>
 
                   {error && <p role="alert" className="rounded-lg bg-rose-50 px-4 py-3 text-sm text-[#8f3d37]">{error}</p>}
 
                   <div className="rounded-lg bg-[#f4f7f4] p-4 text-sm text-[#58675f]">
-                    <div className="flex items-center gap-2 font-semibold text-[#18362c]">
+                    <div className="flex items-center gap-2 font-semibold text-[#13251d]">
                       <ShieldCheck className="h-4 w-4" />
                       {feeLoading ? 'Loading application fee…' : applicationFee?.enabled
                         ? `One-time application fee: INR ${feeLabel}`
@@ -264,7 +248,7 @@ export default function ApplyPage() {
                   <button
                     type="submit"
                     disabled={processing || !cashfreeReady || feeLoading || !applicationFee?.enabled}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#234c3b] px-5 py-3 font-semibold text-white hover:bg-[#183d2e] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0b7654] px-5 py-3 font-semibold text-white hover:bg-[#064e3b] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {processing ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
                     {processing ? 'Saving application…' : feeLoading ? 'Loading application fee…' : !applicationFee?.enabled ? 'Applications unavailable' : cashfreeReady ? 'Continue to payment' : 'Loading secure payment…'}

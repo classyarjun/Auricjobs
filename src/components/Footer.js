@@ -32,7 +32,7 @@ const LINK_GROUPS = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-[#24483e] bg-[#102f29] text-white">
+    <footer className="relative overflow-hidden border-t border-[#033f2d] bg-[#064e3b] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-80 w-80 rounded-full bg-[#b7d77a]/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] lg:gap-12">
@@ -40,7 +40,7 @@ export default function Footer() {
             <Link
               href="/"
               aria-label="Auric City Jobs home"
-              className="inline-flex rounded-lg bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c4df8c]"
+              className="inline-flex rounded-lg bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8f0df]"
             >
               <span className="relative block h-14 w-[220px] overflow-hidden rounded-lg">
                 <Image
@@ -52,12 +52,12 @@ export default function Footer() {
                 />
               </span>
             </Link>
-            <p className="mt-4 text-sm leading-6 text-[#c5d4cb]">
+            <p className="mt-4 text-sm leading-6 text-[#c1d8ce]">
               Find local opportunities, explore trusted hiring partners, and take your next career step.
             </p>
             <Link
               href="/#jobs"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#c4df8c] px-4 py-2.5 text-sm font-semibold text-[#173629] transition hover:bg-[#d2e9a6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#d8f0df] px-4 py-2.5 text-sm font-semibold text-[#064e3b] transition hover:bg-[#c1e9d1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Explore jobs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -71,7 +71,7 @@ export default function Footer() {
                   <li key={href + label}>
                     <Link
                       href={href}
-                      className="text-sm text-[#c5d4cb] transition hover:text-[#d2e9a6] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c4df8c]"
+                      className="text-sm text-[#c1d8ce] transition hover:text-[#c1e9d1] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8f0df]"
                     >
                       {label}
                     </Link>

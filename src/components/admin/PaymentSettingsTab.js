@@ -111,7 +111,7 @@ export default function PaymentSettingsTab({ feeQuery }) {
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#234c3b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#183d2e] disabled:opacity-60"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-gradient-to-r from-[#16a36a] to-[#234c3b] px-4 py-2 text-sm font-semibold text-white hover:brightness-95 disabled:opacity-60"
             >
               {isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               Save fee
@@ -137,7 +137,7 @@ export default function PaymentSettingsTab({ feeQuery }) {
               setAmount(String(fee.amount));
               setEditing(true);
             }}
-            className="min-h-10 rounded-lg bg-[#234c3b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#183d2e]"
+            className="min-h-10 rounded-lg bg-gradient-to-r from-[#16a36a] to-[#234c3b] px-4 py-2 text-sm font-semibold text-white hover:brightness-95"
           >
             Edit fee
           </button>

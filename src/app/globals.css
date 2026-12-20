@@ -37,7 +37,7 @@ body {
 }
 
 .partner-logo-card {
-  box-shadow: 0 8px 26px rgb(24 54 44 / 5%);
+  box-shadow: 0 8px 26px rgb(19 37 29 / 5%);
   transition:
     transform 220ms ease,
     border-color 220ms ease,
@@ -46,8 +46,8 @@ body {
 
 .partner-logo-card:hover {
   transform: translateY(-4px) scale(1.015);
-  border-color: rgb(49 93 67 / 45%);
-  box-shadow: 0 12px 30px rgb(35 76 59 / 14%);
+  border-color: rgb(11 141 97 / 45%);
+  box-shadow: 0 12px 30px rgb(11 118 84 / 14%);
 }
 
 .partner-grid-card {
@@ -59,8 +59,8 @@ body {
 
 .partner-grid-card:hover {
   transform: translateY(-4px);
-  border-color: rgb(49 93 67 / 55%);
-  box-shadow: 0 16px 36px rgb(24 54 44 / 9%);
+  border-color: rgb(11 141 97 / 55%);
+  box-shadow: 0 16px 36px rgb(19 37 29 / 9%);
 }
 
 .partner-stat-card {

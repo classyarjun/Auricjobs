@@ -1,6 +1,6 @@
 import './globals.css';
 import { Providers } from './providers';
-import Footer from '../components/Footer';
+import ConditionalFooter from '../components/ConditionalFooter';
 import { serializeJsonLd } from '../lib/seo-content';
 import { SITE_URL } from '../lib/site';
 
@@ -66,10 +66,10 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       </head>
-      <body className="flex min-h-screen flex-col bg-[#f7f9f7]">
+      <body className="flex min-h-screen flex-col bg-[#f5faf7]">
         <Providers>
           <div className="flex-grow">{children}</div>
-          <Footer />
+          <ConditionalFooter />
         </Providers>
       </body>
     </html>

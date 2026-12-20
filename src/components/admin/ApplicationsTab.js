@@ -7,13 +7,13 @@ import {
   ChevronRight,
   Download,
   Eye,
-  Landmark,
   LoaderCircle,
   Mail,
   MapPin,
   Phone,
   Search,
   ShieldAlert,
+  Trash2,
   UserCheck,
   UsersRound,
   X,
@@ -66,15 +66,18 @@ export default function ApplicationsTab({
   applicationsPage,
   applicationsNotice,
   exportingApplications,
+  deletingApplicationId,
   onFromChange,
   onToChange,
   onApplyPreset,
   onPageChange,
   onExportCsv,
+  onDelete,
 }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [paymentFilter, setPaymentFilter] = useState('all');
   const [selectedApplication, setSelectedApplication] = useState(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState('');
 
   useEffect(() => {
     if (!selectedApplication) return undefined;
@@ -110,14 +113,15 @@ export default function ApplicationsTab({
   const endItem = Math.min(applicationsPage * pageSize, totalCount);
 
   return (
-    <section className="rounded-2xl border border-[#e1e8e2] bg-white p-5 shadow-sm sm:p-6">
+    <section className="rounded-3xl border border-[#e1e8e2] bg-white p-5 shadow-md shadow-[#18362c]/[0.04] sm:p-6">
       {/* Section Header & Export CTA */}
       <div className="flex flex-col gap-4 border-b border-[#edf1ed] pb-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e7f0e2] text-[#315d43]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#16a36a] to-[#234c3b] text-white shadow-md shadow-emerald-200">
             <UsersRound className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#52715f]">Candidate management</p>
             <h2 className="text-lg font-semibold text-[#18362c]">Candidate submissions</h2>
             <p className="mt-0.5 text-sm text-[#65756d]">
               Filter by IST submission date, inspect encrypted applicant records, and export masked CSV reports.
@@ -129,7 +133,7 @@ export default function ApplicationsTab({
           type="button"
           onClick={onExportCsv}
           disabled={!applicationFrom || !applicationTo || applicationFrom > applicationTo || exportingApplications}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#234c3b] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#183d2e] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#16a36a] to-[#234c3b] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-200 transition hover:-translate-y-0.5 hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {exportingApplications ? (
             <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -186,7 +190,7 @@ export default function ApplicationsTab({
                   onClick={() => onApplyPreset(preset.from, preset.to)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? 'border-[#234c3b] bg-[#234c3b] text-white'
+                      ? 'border-[#234c3b] bg-gradient-to-r from-[#16a36a] to-[#234c3b] text-white'
                       : 'border-[#d6dfd8] bg-[#fafcfa] text-[#34483c] hover:bg-[#edf4eb]'
                   }`}
                 >
@@ -207,7 +211,7 @@ export default function ApplicationsTab({
         </div>
 
         {/* Page Search & Payment Filter */}
-        <div className="flex flex-col gap-3 rounded-xl border border-[#edf1ed] bg-[#fafcfa] p-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#edf1ed] bg-[#fafcfa] p-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718078]" aria-hidden="true" />
             <input
@@ -232,7 +236,7 @@ export default function ApplicationsTab({
                 onClick={() => setPaymentFilter(value)}
                 className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                   paymentFilter === value
-                    ? 'bg-[#234c3b] text-white'
+                    ? 'bg-gradient-to-r from-[#16a36a] to-[#234c3b] text-white'
                     : 'text-[#52645a] hover:text-[#18362c]'
                 }`}
               >
@@ -247,7 +251,7 @@ export default function ApplicationsTab({
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#65756d]">
         <p className="inline-flex items-center gap-1.5">
           <ShieldAlert className="h-3.5 w-3.5 text-[#315d43]" aria-hidden="true" />
-          Aadhaar, PAN, UAN, bank account number, and IFSC are masked in this view and CSV exports.
+          Aadhaar, PAN, and UAN are masked in this view and CSV exports.
         </p>
         {(!applicationFrom || !applicationTo) && (
           <p className="text-[#718078]">Select both From and To dates to enable CSV export.</p>
@@ -305,7 +309,7 @@ export default function ApplicationsTab({
         </div>
       ) : (
         <>
-          <div className="mt-5 overflow-x-auto rounded-xl border border-[#e1e8e2]">
+          <div className="mt-5 overflow-x-auto rounded-2xl border border-[#e1e8e2] shadow-sm">
             <table className="min-w-[820px] w-full divide-y divide-[#e1e8e2] text-left text-sm text-[#34483c]">
               <thead className="bg-[#f4f7f4] text-xs font-semibold uppercase tracking-wide text-[#52645a]">
                 <tr>
@@ -351,14 +355,49 @@ export default function ApplicationsTab({
                     </td>
 
                     <td className="px-4 py-3.5 text-right align-top">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedApplication(application)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6dfd8] bg-white px-3 py-1.5 text-xs font-semibold text-[#234c3b] transition hover:bg-[#edf4eb]"
-                      >
-                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                        View
-                      </button>
+                      <div className="inline-flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedApplication(application)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6dfd8] bg-white px-3 py-1.5 text-xs font-semibold text-[#234c3b] transition hover:bg-[#edf4eb]"
+                        >
+                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                          View
+                        </button>
+                        {confirmDeleteId === application.id ? (
+                          <>
+                            <button
+                              type="button"
+                              disabled={Boolean(deletingApplicationId)}
+                              onClick={() => {
+                                onDelete(application.id);
+                                setConfirmDeleteId('');
+                                setSelectedApplication(null);
+                              }}
+                              className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-700 disabled:opacity-50"
+                            >
+                              {deletingApplicationId === application.id ? 'Deleting…' : 'Confirm'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId('')}
+                              className="rounded-lg border border-[#d6dfd8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#52645a] transition hover:bg-[#f4f7f4]"
+                            >
+                              Cancel
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(application.id)}
+                            aria-label={`Delete ${application.applicantName || 'applicant'} application`}
+                            title="Delete application"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 bg-white text-rose-700 transition hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                          >
+                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -399,7 +438,7 @@ export default function ApplicationsTab({
       {/* Applicant Detail Slide-Over Drawer */}
       {selectedApplication && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#102f29]/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex justify-end bg-[#18362c]/45 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="applicant-drawer-title"
@@ -502,33 +541,13 @@ export default function ApplicationsTab({
                 </dl>
               </div>
 
-              <div className="rounded-xl border border-[#e1e8e2] p-4">
-                <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#52645a]">
-                  <Landmark className="h-4 w-4 text-[#315d43]" aria-hidden="true" />
-                  Bank Details
-                </h4>
-                <dl className="mt-3 space-y-2.5 text-sm">
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[#65756d]">Bank name</dt>
-                    <dd className="text-right font-medium text-[#18362c]">{selectedApplication.bankName || '—'}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[#65756d]">Account (masked)</dt>
-                    <dd className="font-mono text-xs font-semibold text-[#18362c]">{selectedApplication.bankAccountMasked || '—'}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[#65756d]">IFSC (masked)</dt>
-                    <dd className="font-mono text-xs font-semibold text-[#18362c]">{selectedApplication.ifscMasked || '—'}</dd>
-                  </div>
-                </dl>
-              </div>
             </div>
 
             <div className="border-t border-[#e1e8e2] bg-[#f7f9f7] px-6 py-4">
               <button
                 type="button"
                 onClick={() => setSelectedApplication(null)}
-                className="w-full rounded-lg bg-[#234c3b] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#183d2e]"
+                className="w-full rounded-lg bg-gradient-to-r from-[#16a36a] to-[#234c3b] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-95"
               >
                 Close details
               </button>

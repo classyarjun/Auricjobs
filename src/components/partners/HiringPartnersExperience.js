@@ -15,13 +15,13 @@ import PartnerLogo from './PartnerLogo';
 
 function LogoCard({ partner }) {
   return (
-    <article className="partner-logo-card flex h-[126px] w-[218px] shrink-0 flex-col items-center justify-center gap-3 rounded-2xl border border-[#e1e8e2] bg-white px-5 py-4 sm:w-[238px]">
+    <article className="partner-logo-card flex h-[126px] w-[218px] shrink-0 flex-col items-center justify-center gap-3 rounded-2xl border border-[#dce8df] bg-white px-5 py-4 sm:w-[238px]">
       <PartnerLogo
         name={partner.name}
         logo={partner.logo}
         className="h-12 w-full max-w-[190px]"
       />
-      <p className="line-clamp-1 text-center text-xs font-semibold tracking-wide text-[#18362c]">
+      <p className="line-clamp-1 text-center text-xs font-semibold tracking-wide text-[#13251d]">
         {partner.name}
       </p>
     </article>
@@ -63,12 +63,12 @@ function HiringPartnerSlider() {
   const secondRow = HIRING_PARTNERS.slice(11);
 
   return (
-    <section className="border-y border-[#e1e8e2] bg-[#f7f9f7] py-16 sm:py-20" aria-labelledby="partner-slider-heading">
+    <section className="border-y border-[#dce8df] bg-[#f5faf7] py-16 sm:py-20" aria-labelledby="partner-slider-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#52715f]">Built on trusted connections</p>
-            <h2 id="partner-slider-heading" className="mt-3 text-2xl font-semibold tracking-tight text-[#18362c] sm:text-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#16805c]">Built on trusted connections</p>
+            <h2 id="partner-slider-heading" className="mt-3 text-2xl font-semibold tracking-tight text-[#13251d] sm:text-3xl">
               Industry leaders, opening doors
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-[#65756d]">
@@ -79,7 +79,7 @@ function HiringPartnerSlider() {
             type="button"
             onClick={() => setPaused((value) => !value)}
             aria-pressed={paused}
-            className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-full border border-[#d6dfd8] bg-white px-4 text-sm font-semibold text-[#315d43] transition hover:border-[#234c3b] hover:bg-[#edf4eb] sm:self-auto"
+            className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-full border border-[#cbd9cf] bg-white px-4 text-sm font-semibold text-[#0b8d61] transition hover:border-[#0b7654] hover:bg-[#e7f5ec] sm:self-auto"
           >
             {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
             {paused ? 'Resume motion' : 'Pause motion'}
@@ -102,8 +102,8 @@ function PartnerGrid() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="partner-grid-heading">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#52715f]">Our network</p>
-        <h2 id="partner-grid-heading" className="mt-3 text-3xl font-semibold tracking-tight text-[#18362c] sm:text-4xl">
+        <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#16805c]">Our network</p>
+        <h2 id="partner-grid-heading" className="mt-3 text-3xl font-semibold tracking-tight text-[#13251d] sm:text-4xl">
           Trusted Industry Connections
         </h2>
         <p className="mt-3 text-sm leading-6 text-[#65756d]">
@@ -115,14 +115,14 @@ function PartnerGrid() {
         {HIRING_PARTNERS.map((partner) => (
           <article
             key={partner.id}
-            className="partner-grid-card flex min-h-[178px] flex-col items-center justify-center rounded-2xl border border-[#e1e8e2] bg-white px-5 py-6 text-center shadow-sm"
+            className="partner-grid-card flex min-h-[178px] flex-col items-center justify-center rounded-2xl border border-[#dce8df] bg-white px-5 py-6 text-center shadow-sm"
           >
             <PartnerLogo
               name={partner.name}
               logo={partner.logo}
               className="h-16 w-full max-w-[205px]"
             />
-            <h3 className="mt-4 max-w-[250px] text-sm font-semibold leading-5 text-[#18362c]">
+            <h3 className="mt-4 max-w-[250px] text-sm font-semibold leading-5 text-[#13251d]">
               {partner.name}
             </h3>
           </article>
@@ -176,10 +176,10 @@ function PartnerStats() {
   ];
 
   return (
-    <section ref={sectionRef} className="bg-[#102f29] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8" aria-labelledby="partner-stats-heading">
+    <section ref={sectionRef} className="bg-[#064e3b] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8" aria-labelledby="partner-stats-heading">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#d5e7cc]">A network with room to grow</p>
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#d8f0df]">A network with room to grow</p>
           <h2 id="partner-stats-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
             Connections that create possibility
           </h2>
@@ -192,8 +192,8 @@ function PartnerStats() {
               style={{ animationDelay: `${index * 100}ms` }}
               aria-label={ariaLabel || `${value} ${label}`}
             >
-              <Icon className="mx-auto h-5 w-5 text-[#c4df8c]" aria-hidden="true" />
-              <p className="mt-4 text-xl font-semibold tracking-tight text-[#c4df8c] sm:text-2xl">
+              <Icon className="mx-auto h-5 w-5 text-[#d8f0df]" aria-hidden="true" />
+              <p className="mt-4 text-xl font-semibold tracking-tight text-[#d8f0df] sm:text-2xl">
                 {value}
               </p>
               <p className="mt-1 text-xs leading-5 text-white/75 sm:text-sm">{label}</p>
@@ -201,7 +201,7 @@ function PartnerStats() {
           ))}
         </div>
         <div className="mt-8 flex items-center justify-center gap-2 text-xs text-white/60">
-          <Sparkles className="h-3.5 w-3.5 text-[#c4df8c]" aria-hidden="true" />
+          <Sparkles className="h-3.5 w-3.5 text-[#d8f0df]" aria-hidden="true" />
           Listed companies; no hiring or placement totals are implied.
         </div>
       </div>

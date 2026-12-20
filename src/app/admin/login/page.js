@@ -48,14 +48,14 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#f7f9f7]">
       <Navbar />
       <main className="flex min-h-[calc(100vh-72px)] items-center justify-center px-4 py-12 sm:px-6">
-        <section className="w-full max-w-md overflow-hidden rounded-2xl border border-[#e1e8e2] bg-white shadow-sm">
-          <div className="border-b border-[#24483e] bg-[#102f29] px-6 py-6 text-white sm:px-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-[#d5e7cc]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#c4df8c]" aria-hidden="true" />
+        <section className="w-full max-w-md overflow-hidden rounded-3xl border border-[#e1e8e2] bg-white shadow-xl shadow-emerald-100/70">
+          <div className="bg-gradient-to-br from-[#16a36a] to-[#102f29] px-6 py-6 text-white sm:px-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-emerald-50">
+              <ShieldCheck className="h-3.5 w-3.5 text-white" aria-hidden="true" />
               Restricted portal
             </div>
             <h1 className="mt-3 text-2xl font-semibold tracking-tight">Admin sign in</h1>
-            <p className="mt-1 text-sm text-[#c5d4cb]">
+            <p className="mt-1 text-sm text-emerald-100">
               Access Auric City Jobs openings and candidate submissions.
             </p>
           </div>
@@ -76,7 +76,7 @@ export default function LoginPage() {
                   onChange={(event) => setEmail(event.target.value)}
                   autoComplete="email"
                   required
-                  className="mt-1.5 w-full rounded-lg border border-[#d6dfd8] bg-white px-3.5 py-3 text-sm font-normal normal-case tracking-normal text-[#18362c] outline-none transition placeholder:text-[#9aa79e] focus:border-[#52715f] focus:ring-2 focus:ring-[#52715f]/15"
+                  className="mt-1.5 w-full rounded-lg border border-[#d6dfd8] bg-white px-3.5 py-3 text-sm font-normal normal-case tracking-normal text-[#18362c] outline-none transition placeholder:text-[#718078] focus:border-[#52715f] focus:ring-2 focus:ring-[#52715f]/15"
                   placeholder="admin@auricjobs.com"
                 />
               </label>
@@ -91,14 +91,14 @@ export default function LoginPage() {
                       onChange={(event) => setPassword(event.target.value)}
                       autoComplete="current-password"
                       required
-                      className="w-full rounded-lg border border-[#d6dfd8] bg-white py-3 pl-3.5 pr-11 text-sm font-normal normal-case tracking-normal text-[#18362c] outline-none transition placeholder:text-[#9aa79e] focus:border-[#52715f] focus:ring-2 focus:ring-[#52715f]/15"
+                      className="w-full rounded-lg border border-[#d6dfd8] bg-white py-3 pl-3.5 pr-11 text-sm font-normal normal-case tracking-normal text-[#18362c] outline-none transition placeholder:text-[#718078] focus:border-[#52715f] focus:ring-2 focus:ring-[#52715f]/15"
                       placeholder="Enter your password"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-[#65756d] transition hover:bg-[#f4f7f4] hover:text-[#18362c]"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-[#65756d] transition hover:bg-[#edf4eb] hover:text-[#18362c]"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -109,7 +109,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loginMutation.isPending}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#234c3b] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183d2e] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#16a36a] to-[#234c3b] px-4 py-3 text-sm font-semibold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loginMutation.isPending ? (
                   <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />

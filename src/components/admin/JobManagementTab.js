@@ -83,15 +83,21 @@ export default function JobManagementTab({
 
   return (
     <>
-      <section className="rounded-2xl border border-[#e1e8e2] bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-3xl border border-[#e1e8e2] bg-white p-5 shadow-md shadow-[#18362c]/[0.04] sm:p-6">
         <div className="flex flex-col gap-4 border-b border-[#edf1ed] pb-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold text-[#18362c]">Job openings</h2>
-            <p className="mt-0.5 text-sm text-[#65756d]">
-              {jobs.length === 0
-                ? 'Create your first opening using the button on the right.'
-                : `Showing ${filteredJobs.length} of ${jobs.length} role${jobs.length === 1 ? '' : 's'}`}
-            </p>
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#16a36a] to-[#234c3b] text-white shadow-md shadow-emerald-200">
+              <BriefcaseBusiness className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#52715f]">Vacancy management</p>
+              <h2 className="mt-0.5 text-lg font-semibold text-[#18362c]">Job openings</h2>
+              <p className="mt-0.5 text-sm text-[#65756d]">
+                {jobs.length === 0
+                  ? 'Create your first opening using the button on the right.'
+                  : `Showing ${filteredJobs.length} of ${jobs.length} role${jobs.length === 1 ? '' : 's'}`}
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -99,7 +105,7 @@ export default function JobManagementTab({
               setConfirmDeleteId('');
               onStartCreate();
             }}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#234c3b] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#183d2e]"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#16a36a] to-[#234c3b] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-200 transition hover:-translate-y-0.5 hover:brightness-95"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             New opening
@@ -107,7 +113,7 @@ export default function JobManagementTab({
         </div>
 
         {/* Search & Status Filter */}
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#edf1ed] bg-[#fafcfa] p-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718078]" aria-hidden="true" />
             <input
@@ -130,7 +136,7 @@ export default function JobManagementTab({
                 key={value}
                 type="button"
                 onClick={() => setStatusFilter(value)}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   statusFilter === value
                     ? 'bg-white text-[#18362c] shadow-xs'
                     : 'text-[#52645a] hover:text-[#18362c]'
@@ -184,7 +190,7 @@ export default function JobManagementTab({
               <button
                 type="button"
                 onClick={onStartCreate}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#234c3b] px-4 py-2 text-xs font-semibold text-white hover:bg-[#183d2e]"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#16a36a] to-[#234c3b] px-4 py-2 text-xs font-semibold text-white hover:brightness-95"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 Create job opening
@@ -203,7 +209,7 @@ export default function JobManagementTab({
               return (
                 <li
                   key={job.id}
-                  className="rounded-xl border border-[#e1e8e2] bg-white p-4 transition hover:border-[#c8d8cd] sm:p-5"
+                  className="rounded-2xl border border-[#e1e8e2] border-l-4 border-l-[#16a36a] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#c8dfd5] hover:shadow-md sm:p-5"
                 >
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="min-w-0 flex-1">
@@ -271,7 +277,7 @@ export default function JobManagementTab({
                         type="button"
                         disabled={isToggling || isDeleting}
                         onClick={() => onTogglePublish(job.id, !job.active)}
-                        className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-60 ${
+                        className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-60 ${
                           job.active
                             ? 'border-[#d6dfd8] bg-[#fafcfa] text-[#52645a] hover:bg-[#f1f5f9]'
                             : 'border-[#a7f3d0] bg-[#ecfdf5] text-[#066f4b] hover:bg-[#d1fae5]'
@@ -294,7 +300,7 @@ export default function JobManagementTab({
                           setConfirmDeleteId('');
                           onStartEdit(job);
                         }}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#d6dfd8] bg-white px-3 py-1.5 text-xs font-semibold text-[#234c3b] transition hover:bg-[#edf4eb] disabled:opacity-60"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#d6dfd8] bg-white px-3 py-1.5 text-xs font-semibold text-[#234c3b] shadow-xs transition hover:bg-[#edf4eb] disabled:opacity-60"
                       >
                         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         Edit
@@ -350,7 +356,7 @@ export default function JobManagementTab({
       {/* Create / Edit Job Popup Modal */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b201c]/55 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#18362c]/45 p-4 backdrop-blur-[3px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="job-modal-title"
@@ -359,11 +365,11 @@ export default function JobManagementTab({
           }}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#e1e8e2] bg-white shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#e1e8e2] bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-[#e1e8e2] bg-[#f7f9f7] px-6 py-4">
+            <div className="flex items-start justify-between gap-3 border-b border-[#e1e8e2] bg-gradient-to-r from-[#f2f9f6] via-white to-[#fff7ed] px-6 py-4">
               <div>
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
@@ -514,7 +520,7 @@ export default function JobManagementTab({
                 />
               </label>
 
-              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#e1e8e2] bg-[#f7f9f7] p-3.5 transition hover:border-[#c8d8cd]">
+              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#e1e8e2] bg-[#f7f9f7] p-3.5 transition hover:border-[#c8dfd5]">
                 <input
                   name="active"
                   type="checkbox"
@@ -552,7 +558,7 @@ export default function JobManagementTab({
                 type="submit"
                 form="admin-job-modal-form"
                 disabled={savePending}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#234c3b] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#183d2e] disabled:opacity-60"
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#16a36a] to-[#234c3b] px-5 py-2 text-sm font-semibold text-white transition hover:brightness-95 disabled:opacity-60"
               >
                 {savePending ? (
                   <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
